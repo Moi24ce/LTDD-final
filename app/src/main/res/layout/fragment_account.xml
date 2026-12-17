@@ -137,6 +137,38 @@
                 android:orientation="vertical"
                 android:paddingHorizontal="16dp">
 
+                <!-- Menu Admin (chỉ hiện với tài khoản admin) -->
+                <LinearLayout
+                    android:id="@+id/menu_admin"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="16dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:visibility="gone">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_coffee_cup"
+                        android:contentDescription="Quản trị" />
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:text="Trang quản trị Admin"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimary" />
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/colorPrimary"
+                        android:contentDescription="Mở" />
+                </LinearLayout>
+
                 <!-- Menu Info -->
                 <LinearLayout
                     android:id="@+id/menu_info"

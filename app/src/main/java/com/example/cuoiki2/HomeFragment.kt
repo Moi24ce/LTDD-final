@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
 import coil.load
 import coil.transform.CircleCropTransformation
+import com.example.cuoiki2.chatbot.ChatbotActivity
 import com.example.cuoiki2.databinding.FragmentHomeBinding
 
 class HomeFragment : Fragment() {
@@ -39,11 +40,13 @@ class HomeFragment : Fragment() {
             onProductClick = { product -> (activity as? MainActivity)?.openProductDetail(product) },
             onFavoriteClick = { product -> favVm.toggle(product.id) },
             onQuickAdd = { product ->
-                if (product.stock > 0) {
-                    cartVm.addToCart(product, "M")
-                    Toast.makeText(requireContext(), "${product.name} đã thêm vào giỏ!", Toast.LENGTH_SHORT).show()
-                } else {
-                    Toast.makeText(requireContext(), "Sản phẩm đã hết hàng", Toast.LENGTH_SHORT).show()
+                when {
+                    product.stock <= 0 ->
+                        Toast.makeText(requireContext(), "Sản phẩm đã hết hàng", Toast.LENGTH_SHORT).show()
+                    cartVm.addToCart(product, "M") ->
+                        Toast.makeText(requireContext(), "${product.name} đã thêm vào giỏ!", Toast.LENGTH_SHORT).show()
+                    else ->
+                        Toast.makeText(requireContext(), "Đã đạt tồn kho tối đa (${product.stock})", Toast.LENGTH_SHORT).show()
                 }
             }
         )
@@ -62,6 +65,11 @@ class HomeFragment : Fragment() {
         // Cart click
         binding.btnCart.setOnClickListener {
             startActivity(Intent(requireContext(), CartActivity::class.java))
+        }
+
+        // COFFEE AI assistant click
+        binding.cardCoffeeAi.setOnClickListener {
+            startActivity(Intent(requireContext(), ChatbotActivity::class.java))
         }
 
         // See all
@@ -111,7 +119,7 @@ class HomeFragment : Fragment() {
             val tv = TextView(requireContext()).apply {
                 text = cat
                 textSize = 13f
-                setTextColor(if (cat == selectedCategory) Color.WHITE else Color.parseColor("#99FFFFFF"))
+                setTextColor(if (cat == selectedCategory) Color.WHITE else Color.parseColor("#4E2C0E"))
                 val hPad = dpToPx(16); val vPad = dpToPx(8)
                 setPadding(hPad, vPad, hPad, vPad)
                 val lp = android.widget.LinearLayout.LayoutParams(
@@ -137,8 +145,7 @@ class HomeFragment : Fragment() {
     }
 
     private fun filterAndSubmit(list: List<Product>) {
-        val filtered = if (selectedCategory == "Tất cả") list
-        else list.filter { it.category.trim().equals(selectedCategory.trim(), ignoreCase = true) }
+        val filtered = list.filter { matchesCategory(it.category, selectedCategory) }
         adapter.submitList(filtered)
     }
 
@@ -150,7 +157,7 @@ class HomeFragment : Fragment() {
 
     private fun styleTabUnselected(tv: TextView) {
         tv.setBackgroundResource(R.drawable.bg_tab_unselected)
-        tv.setTextColor(Color.parseColor("#99FFFFFF"))
+        tv.setTextColor(Color.parseColor("#4E2C0E"))
         tv.setTypeface(null, Typeface.NORMAL)
     }
 

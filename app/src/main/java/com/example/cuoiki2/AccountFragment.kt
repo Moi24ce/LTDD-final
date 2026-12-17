@@ -33,6 +33,9 @@ class AccountFragment : Fragment() {
         }
 
         // Setup profile menu items
+        binding.menuAdmin.setOnClickListener {
+            startActivity(Intent(requireContext(), AdminActivity::class.java))
+        }
         binding.menuInfo.setOnClickListener {
             val user = viewModel.currentUser.value ?: return@setOnClickListener
             AlertDialog.Builder(requireContext())
@@ -63,6 +66,7 @@ class AccountFragment : Fragment() {
                 binding.layoutLoggedIn.visibility = View.VISIBLE
                 binding.tvUsername.text = user.username
                 binding.tvEmail.text = user.email
+                binding.menuAdmin.visibility = if (user.role == "admin") View.VISIBLE else View.GONE
                 if (user.avatarUrl.isNotBlank()) {
                     binding.ivAvatar.load(user.avatarUrl) {
                         transformations(CircleCropTransformation())
